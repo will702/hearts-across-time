@@ -1,0 +1,55 @@
+GIMP Palette
+Name: Hearts Across Time - Master
+Columns: 8
+#
+# Palet induk 48 warna. Semua seni piksel memakai warna ini saja.
+# Nilai inti (tinta, kertas, merah, hijau, emas, kuningan) sama dengan src/game/ui/theme.ts.
+#
+ 10   8   6	tinta-0 latar
+ 30  23  16	tinta-1 garis
+ 43  33  26	tinta-2 teks
+ 74  59  46	tinta-3
+122 103  83	tinta-4
+168 149 124	tinta-5
+201 185 157	kertas-0 bayang
+233 218 188	kertas-1
+243 234 218	kertas-2 dasar
+250 243 232	kertas-3 terang
+ 61  20  18	merah-0
+109  33  29	merah-1 gelap
+148  52  46	merah-2 dasar
+168  62  56	merah-3 terang
+208 112 106	merah-4 pucat
+122  74  58	kulit-0 bayang
+181 118  90	kulit-1
+219 165 135	kulit-2 dasar
+242 205 176	kulit-3 terang
+ 92  64  24	emas-0
+138 100  40	emas-1
+185 138  61	emas-2 kuningan
+241 213 139	emas-3 dasar
+255 240 160	emas-4 kilau
+ 35  45  34	hijau-0
+ 59  79  61	hijau-1
+ 86 122  97	hijau-2 dasar
+ 95 146 112	hijau-3 terang
+163 196 154	hijau-4 pucat
+ 20  28  38	baja-0
+ 38  56  74	baja-1
+ 63  90 112	baja-2
+ 85 107 127	baja-3 dasar
+107 145 168	baja-4
+169 205 221	baja-5 pucat
+100 163 188	krio-0
+185 230 255	krio-1
+230 247 255	krio-2 es
+ 46  33  24	tanah-0
+ 77  56  38	tanah-1
+126  98  71	tanah-2
+165 131  92	tanah-3
+181  73  30	api-0
+226 131  47	api-1
+255 198  92	api-2
+ 58  42  85	ungu-0
+123  85 176	ungu-1
+192 132 252	ungu-2

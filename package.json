@@ -8,7 +8,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 8777 --strictPort",
     "typecheck": "tsc --noEmit",
     "lint": "eslint --no-error-on-unmatched-pattern \"src/**/*.ts\" \"tests/**/*.ts\" vite.config.ts",
-    "test:unit": "vitest run"
+    "test:unit": "vitest run",
+    "art:build": "sh scripts/art_build.sh"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

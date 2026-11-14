@@ -86,10 +86,13 @@ Aset produksi dimuat melalui `PreloadScene` dan dipakai sebagai Phaser Game Obje
 Aset yang membawa informasi gameplay memiliki fallback texture/prosedural; aset
 dekoratif boleh gagal tanpa memblokir boot.
 
-Gaya visual tetap watercolor-storybook: garis pensil grafit, wash cat air muted,
-lapisan horizontal seamless, dan jangkar karakter tengah-bawah.
+Game sedang bermigrasi ke seni piksel; kontrak ukuran, palet, tag, dan alur kerja ada di
+[`docs/ART_BIBLE.md`](docs/ART_BIBLE.md). Aset watercolor-storybook yang ada di bawah
+tetap dipakai sampai diganti. Aset piksel baru berada di `art-src/` (`.aseprite`),
+diekspor oleh `npm run art:build` ke `assets/art/`, dan dideklarasikan di
+`ASEPRITE_ASSETS` dengan key berawalan `px-`.
 
-### Kontrak sprite dan latar
+### Kontrak sprite dan latar (aset watercolor saat ini)
 
 - Sheet karakter: `assets/art/characters/<id>_sheet.png`, grid 4 kolom × 8 baris, sel 150×210.
 - Kolom: F0 idle; F1–F3 siklus jalan.
@@ -110,7 +113,8 @@ animasi, puzzle, dan kota epilog.
 
 Skrip `scripts/gen_image.py`, `gen_exprs.py`, `gen_bgs.py`,
 `build_sheets.py`, `compose_all.py`, `gen_props.py`, dan `build_props.py`
-menyiapkan aset watercolor. `scripts/fix_bg_seams.py` mengukur dan merapikan seam
+menyiapkan aset watercolor. Aset piksel memakai `scripts/pixelize.py`, `scripts/build_pixel_art.py`
+(`npm run art:build`), dan `scripts/aseprite/` (lihat `docs/ART_BIBLE.md`). `scripts/fix_bg_seams.py` mengukur dan merapikan seam
 tanpa regenerasi. Bahan mentah masuk ke `assets/gen/` dan tidak di-commit.
 
 Generator memerlukan credential lokal di `.env`; jangan membaca, menjalankan

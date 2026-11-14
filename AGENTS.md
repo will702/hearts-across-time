@@ -85,8 +85,8 @@ Verifikasi visual/gameplay dilakukan manual di browser. Deploy itch.io memakai i
 - Bila aset penting gagal, buat fallback texture sekali lalu pakai seperti texture biasa. Jangan menggambar world melalui Canvas eksternal.
 - Karakter wajib memiliki fallback texture. World object wajib mempertahankan visual, prompt, dan input yang menyampaikan fungsi sama saat aset opsional absen.
 - Semua motion menghormati registry `reduceMotion`; informasi dan input tidak boleh hilang.
-- Gaya seni tetap watercolor-storybook, tile horizontal seamless, jangkar bawah, dan sheet karakter menghadap kanan.
-- Pipeline Python di `scripts/` menulis bahan mentah ke `assets/gen/`. Jangan menjalankan regenerasi atau mengubah aset tanpa permintaan eksplisit.
+- Game sedang bermigrasi ke seni piksel; kontrak gaya, ukuran, palet, dan tag ada di `docs/ART_BIBLE.md`. Aset watercolor yang ada tetap dipakai sampai diganti, dengan tile horizontal seamless, jangkar bawah, dan sheet karakter menghadap kanan. Aset piksel digambar di Aseprite (`art-src/`), diekspor lewat `npm run art:build`, dan memakai key berawalan `px-` di `ASEPRITE_ASSETS`.
+- Pipeline Python `scripts/gen_*.py` menulis bahan mentah ke `assets/gen/`; `scripts/pixelize.py` mengubah gambar mentah menjadi `.aseprite` berpalet untuk latar dan prop. Jangan menjalankan regenerasi atau mengubah aset tanpa permintaan eksplisit.
 
 ## 🔒 Keamanan dan git
 

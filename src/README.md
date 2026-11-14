@@ -52,6 +52,7 @@ lengkap.
 | `game/narrative/storyScript.ts` | Dialog, pilihan, rute, operasi walk/vortex, dan enam ending |
 | `game/minigames/` | Aturan matematis/bonus murni untuk unit test |
 | `game/audio/SoundManager.ts` | Musik, ambience, SFX, mute, dan ducking |
+| `game/assetManifest.ts`, `game/systems/asepriteTags.ts`, `game/systems/asepriteAnims.ts` | Daftar aset (`ASEPRITE_ASSETS`, key `px-*`), kontrak tag Aseprite, dan pendaftaran animasi; kontrak seni di `docs/ART_BIBLE.md` |
 
 Service/opsi lintas scene disimpan di registry Phaser: `saveSystem`,
 `soundManager`, `options`, `reduceMotion`, `loadErrors`, dan `nativeState`.
@@ -69,6 +70,7 @@ State satu siklus memakai `RunState`; scene gameplay tetap owner mutasinya.
 | Save/migrasi | `game/systems/SaveSystem.ts`; pertahankan key `hat_save` dan kompatibilitas versi |
 | Audio | `game/audio/SoundManager.ts`; scene hanya meminta ambience/music/SFX semantik |
 | Loader/fallback | `game/scenes/PreloadScene.ts` |
+| Aset piksel baru | `docs/ART_BIBLE.md`, `art-src/`, `npm run art:build`, lalu `ASEPRITE_ASSETS` di `game/assetManifest.ts` |
 | Loop/pecahan/akhir | `GlitchScene`, `PuzzleAwardScene`, `EndCardScene`, dan `TitleScene` |
 | Bonus 2088 | `Bonus2088Scene.ts` dan `game/minigames/bonusRules.ts` |
 

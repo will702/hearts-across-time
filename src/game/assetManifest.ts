@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import type { AsepriteCategory } from './systems/asepriteTags';
 
 export const IMAGE_ASSETS = {
   'title-cover': 'assets/art/ui/title-cover.webp',
@@ -86,6 +87,20 @@ export const CHARACTER_SHEET_ASSETS = {
   'arthur-tua': 'assets/art/characters/arthur_tua_sheet.webp',
 } as const;
 
+export type AsepriteAssetDef = Readonly<{
+  category: AsepriteCategory;
+  /** Jalur tanpa ekstensi; `.png` dan `.json` dihasilkan `npm run art:build`. */
+  path: string;
+  /** Karakter yang wajib memiliki tag `walk`. */
+  requiresWalk?: boolean;
+}>;
+
+/**
+ * Aset piksel hasil `npm run art:build`. Key wajib berawalan `px-` dan dideklarasikan eksplisit agar
+ * tidak bentrok dengan key watercolor lama (mis. `px-elena`, bukan `elena`). Lihat docs/ART_BIBLE.md.
+ */
+export const ASEPRITE_ASSETS = {} as const satisfies Record<`px-${string}`, AsepriteAssetDef>;
+
 export const AUDIO_ASSETS = {
   'step-mud-0': 'assets/audio/footstep00.wav',
   'step-mud-1': 'assets/audio/footstep03.wav',
@@ -108,11 +123,18 @@ type ImageKey = keyof typeof ALL_IMAGE_ASSETS;
 type PropSheetKey = keyof typeof ALL_PROP_SHEET_ASSETS;
 type CharacterSheetKey = keyof typeof CHARACTER_SHEET_ASSETS;
 type AudioKey = keyof typeof AUDIO_ASSETS;
+export type AsepriteKey = keyof typeof ASEPRITE_ASSETS;
+
+const asepriteUrls = (key: AsepriteKey) => {
+  const { path } = (ASEPRITE_ASSETS as Readonly<Record<string, AsepriteAssetDef>>)[key];
+  return { png: `${path}.png`, json: `${path}.json` };
+};
 
 export type AssetPack = Readonly<{
   images?: readonly ImageKey[];
   propSheets?: readonly PropSheetKey[];
   characterSheets?: readonly CharacterSheetKey[];
+  aseprites?: readonly AsepriteKey[];
   audio?: readonly AudioKey[];
 }>;
 
@@ -197,6 +219,7 @@ export function loadAssetPacks(scene: Phaser.Scene, ...packs: readonly AssetPack
   const images = new Set(packs.flatMap(pack => pack.images ?? []));
   const propSheets = new Set(packs.flatMap(pack => pack.propSheets ?? []));
   const characterSheets = new Set(packs.flatMap(pack => pack.characterSheets ?? []));
+  const aseprites = new Set(packs.flatMap(pack => pack.aseprites ?? []));
   const audio = new Set(packs.flatMap(pack => pack.audio ?? []));
   let queued = 0;
 
@@ -215,6 +238,12 @@ export function loadAssetPacks(scene: Phaser.Scene, ...packs: readonly AssetPack
     scene.load.spritesheet(key, CHARACTER_SHEET_ASSETS[key], { frameWidth: 150, frameHeight: 210 });
     queued += 1;
   });
+  aseprites.forEach((key) => {
+    if (scene.textures.exists(key)) return;
+    const urls = asepriteUrls(key);
+    scene.load.aseprite(key, urls.png, urls.json);
+    queued += 1;
+  });
   audio.forEach((key) => {
     if (scene.cache.audio.exists(key)) return;
     scene.load.audio(key, AUDIO_ASSETS[key]);
@@ -229,6 +258,7 @@ export const STATIC_ASSETS = [
     ...Object.values(ALL_IMAGE_ASSETS),
     ...Object.values(ALL_PROP_SHEET_ASSETS),
     ...Object.values(CHARACTER_SHEET_ASSETS),
+    ...Object.keys(ASEPRITE_ASSETS).flatMap(key => Object.values(asepriteUrls(key as AsepriteKey))),
     ...Object.values(AUDIO_ASSETS),
     'assets/video/intro.mp4',
     'assets/fonts/OFL-Cinzel-Poppins.txt',

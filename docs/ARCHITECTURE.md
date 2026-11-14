@@ -191,3 +191,13 @@ npm run build
 
 `npm run build` memakai `index.html` sebagai satu-satunya Rollup input dan menyalin
 `assets/`; hasil `dist/` berisi entry/bundle native dan aset produksi saja.
+
+### Kontrak aset dan gaya seni
+
+Game sedang bermigrasi dari watercolor-storybook ke seni piksel; kontrak ukuran, palet, tag,
+dan alur kerja ada di [`ART_BIBLE.md`](ART_BIBLE.md). Aset watercolor yang ada tetap dipakai
+sampai diganti. Aset piksel bersumber dari `art-src/**/*.aseprite`, diekspor oleh
+`npm run art:build` ke `assets/art/` (PNG + JSON bertag), dan dideklarasikan eksplisit di
+`ASEPRITE_ASSETS` (`src/game/assetManifest.ts`) dengan key berawalan `px-` agar tidak bentrok
+dengan key tekstur lama. Tekstur Aseprite memakai filter NEAREST (`registerAsepriteAnims`);
+konfigurasi antialias game tidak berubah.
