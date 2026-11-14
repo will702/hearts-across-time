@@ -20,6 +20,7 @@ declare global {
   }
 }
 
+// Hook observasi read-only untuk debugging manual; tidak boleh dipakai oleh kode gameplay.
 window.__HAT = {
   version: 'phaser-native-complete',
   game,

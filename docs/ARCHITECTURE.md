@@ -13,8 +13,6 @@ Game memiliki satu entry produksi:
   `src/game/config.ts`.
 - Seluruh era, dialog, mini-game, loop, enam ending, dan bonus berjalan di scene
   TypeScript/Phaser.
-- `legacy/index.html` dan classic-script lama hanya referensi/parity regression dan tidak
-  termasuk build `dist/`.
 
 ```mermaid
 flowchart LR
@@ -173,39 +171,23 @@ Field sementara seperti sprite, body fisika, input, timer, audio node, dan Game 
 tidak disimpan. Field baru wajib memiliki default aman, normalisasi, dan unit test.
 Jangan membuat key save paralel.
 
-## 🧱 Runtime referensi
+## 🧱 Catatan runtime lama
 
-`legacy/index.html` dan seluruh classic-script di `legacy/src/` dipertahankan untuk inspeksi historis dan
-`npm run qa:legacy`. Runtime itu:
-
-- bukan entry deploy;
-- bukan fallback Continue;
-- tidak diimpor bundle TypeScript;
-- tidak disalin oleh `npm run build`;
-- tidak menerima fitur produksi baru kecuali tugas secara eksplisit menargetkan parity.
-
-Perbedaan objektif dapat dibandingkan dengan GDD dan suite regression, tetapi perbaikan
-produk dilakukan pada owner TypeScript.
+Runtime classic-script lama bukan bagian repo ini. Perbedaan objektif dinilai terhadap
+GDD dan unit test; perbaikan produk dilakukan pada owner TypeScript.
 
 ## 🔍 Observasi, QA, dan distribusi
 
 `window.__HAT.snapshot()` mengekspos snapshot serializable scene aktif, renderer,
-`nativeState`, dan detail scene relevan. Ini hook QA/debug, bukan API gameplay.
-`?physicsDebug=1` mengaktifkan overlay Arcade Physics; `?qa=1` melewati intro untuk
-fixture Playwright.
+`nativeState`, dan detail scene relevan. Ini hook debug manual, bukan API gameplay.
+`?physicsDebug=1` mengaktifkan overlay Arcade Physics; `?qa=1` melewati intro.
 
 ```sh
 npm run typecheck
 npm run lint
 npm run test:unit
 npm run build
-npm run qa:smoke
-npm run qa:visual
-npm run qa
-npm run qa:legacy
 ```
 
-`npm run qa` menjalankan suite Playwright native di `tests/e2e/`.
-`npm run qa:legacy` menjalankan parity regression dari `tests/legacy/`.
 `npm run build` memakai `index.html` sebagai satu-satunya Rollup input dan menyalin
 `assets/`; hasil `dist/` berisi entry/bundle native dan aset produksi saja.

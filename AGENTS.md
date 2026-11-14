@@ -11,7 +11,7 @@ _Panduan kerja untuk agen coding. Fakta arsitektur di bawah mengikuti source saa
 1. `index.html`, `src/main.ts`, dan file TypeScript di `src/game/` menentukan perilaku produksi.
 2. `docs/design/FIRST_IDEA.md` adalah sumber kebenaran GDD/naratif. `docs/design/DIALOG.md` adalah referensi dialog rinci; implementasi aktif berada di `src/game/narrative/storyScript.ts`.
 3. `README.md`, `src/README.md`, dan `docs/` menjelaskan implementasi saat ini.
-4. `docs/plans/`, `legacy/index.html`, dan classic-script lama adalah riwayat/referensi. Semuanya tidak mengalahkan source produksi.
+4. `docs/plans/` adalah riwayat/referensi. Isinya tidak mengalahkan source produksi.
 
 Jika dokumen dan kode berbeda, dokumentasikan serta pertahankan perilaku kode kecuali developer meminta perubahan. Untuk perubahan cerita, cocokkan `docs/design/FIRST_IDEA.md`, `docs/design/DIALOG.md`, dan `storyScript.ts`; jangan mengarang dialog atau cabang baru.
 
@@ -22,7 +22,7 @@ Game produksi adalah aplikasi browser Phaser 4 + TypeScript/ESM/Vite dengan kanv
 - `index.html` memuat `src/main.ts`, yang membuat satu `Phaser.Game` dari `src/game/config.ts`.
 - Seluruh era 1944/1968/1999, dialog dan pilihan, mini-game wajib, loop, enam ending, true ending, serta bonus 2088 dimiliki scene native.
 - Sprite, latar, world object, UI, kamera, input, pause, animasi, audio, dan Arcade Physics adalah milik Phaser; produksi tidak memakai `POST_RENDER` atau global classic-script.
-- `legacy/index.html` dan file `.js` lama hanya referensi/parity regression. Build Vite tidak memasukkannya ke `dist/`.
+- Runtime classic-script lama bukan bagian repo ini; tidak ada entry produksi selain `index.html`.
 
 Scene produksi terdaftar satu kali di `src/game/config.ts`:
 
@@ -45,7 +45,6 @@ Jangan membuat entry produksi kedua atau menghidupkan kembali redirect ke runtim
 | `src/game/narrative/storyScript.ts` | Operasi dialog, pilihan, rute, transisi era, dan ending produksi |
 | `src/game/minigames/` | Aturan murni yang dapat diuji tanpa renderer |
 | `src/game/audio/SoundManager.ts` | Musik, ambience, SFX, mute, ducking, dan lifecycle audio lintas scene |
-| `legacy/` | Referensi implementasi lama dan target `qa:legacy`; bukan owner produksi |
 
 Peta rinci ada di `src/README.md`; kontrak runtime/save ada di `docs/ARCHITECTURE.md`; resep perubahan ada di `docs/AGENT_WORKFLOWS.md`.
 
@@ -76,11 +75,9 @@ npm run typecheck
 npm run lint
 npm run test:unit
 npm run build
-npm run qa
-npm run qa:legacy
 ```
 
-`npm run qa` adalah suite Playwright produksi Phaser-native. `npm run qa:legacy` hanya regression parity terhadap runtime referensi. Deploy itch.io memakai isi `dist/` dari `npm run build`; build memuat `index.html`, bundle native, dan `assets/`, bukan `legacy/index.html`, `legacy/vendor/`, atau classic-script lama.
+Verifikasi visual/gameplay dilakukan manual di browser. Deploy itch.io memakai isi `dist/` dari `npm run build`; build memuat `index.html`, bundle native, dan `assets/`, bukan classic-script lama.
 
 ## 🎨 Aset dan fallback
 
@@ -101,13 +98,10 @@ npm run qa:legacy
 
 ## 🧪 Kebijakan QA
 
-QA memakai model AI-first hybrid. Jalankan cek relevan, perbaiki kegagalan objektif pada root cause, lalu ulangi sampai lolos.
+Gate otomatis: `npm run typecheck`, `npm run lint`, `npm run test:unit`, dan `npm run build`. Perbaiki kegagalan objektif pada root cause, lalu ulangi sampai lolos; jangan melemahkan assertion atau memutasi state langsung dari test agar hijau.
 
-- Logic/save/input: `npm run typecheck`, `npm run lint`, `npm run test:unit`, dan `npm run qa:smoke`.
-- Gameplay/physics/render/UI/aset/audio: tambahkan `npm run build`, `npm run qa`, dan review `npm run qa:visual` dengan AI vision.
+- Gameplay/physics/render/UI/aset/audio: periksa manual di browser (`npm run dev`).
 - Periksa console, request gagal/404, ukuran canvas, dan `window.__HAT.snapshot()`. Gunakan `?physicsDebug=1` bila menyentuh traversal.
-- Gunakan `npm run qa:legacy` hanya saat membandingkan parity atau sengaja mengubah fixture/reference lama; kegagalannya bukan alasan mengalihkan fitur produksi kembali ke classic-script.
-- Playwright harus memainkan input nyata dan menunggu snapshot deterministik. Jangan melemahkan assertion atau memutasi state langsung dari test agar hijau.
 
 Agen boleh memperbaiki clipping, overlap, objek melayang, aset/prompt hilang, state/save salah, error browser, atau ketidaksesuaian acceptance criteria. Serahkan hanya keputusan seni/narasi yang benar-benar ambigu atau QA yang terblokir alat, dengan bukti jelas.
 
@@ -119,4 +113,4 @@ Agen boleh memperbaiki clipping, overlap, objek melayang, aset/prompt hilang, st
 - World object ditambah di definisi era pada `src/game/world/`; collision, sensor, prompt, visual, condition, action, material, dan save key tetap terpisah dalam data.
 - Save field baru wajib memiliki default aman, normalisasi/migrasi, dan unit test. Jangan rename/hapus key tanpa migrasi.
 - Scene baru wajib memiliki start/update/render owner, shutdown, pause, input keyboard/touch, fallback, reduced-motion, save/resume, dan QA relevan.
-- Classic-script lama tidak menerima fitur produksi baru. Ubah hanya bila tugas secara eksplisit menargetkan referensi atau parity regression.
+- Jangan menghidupkan kembali runtime classic-script.

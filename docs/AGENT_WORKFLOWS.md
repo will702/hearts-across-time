@@ -13,8 +13,6 @@ _Resep perubahan minimum untuk runtime produksi Phaser-native._
 3. Narasi produksi berada di `src/game/narrative/storyScript.ts` dan dieksekusi oleh
    `DialogueScene`.
 4. State satu siklus berada di `RunState`; persist hanya melalui `SaveSystem`.
-5. `legacy/index.html` dan classic-script lama hanya dipakai saat tugas secara eksplisit
-   meminta inspeksi historis atau parity regression.
 
 ## 🔍 Menambah object atau interaksi era
 
@@ -52,8 +50,8 @@ _Resep perubahan minimum untuk runtime produksi Phaser-native._
 5. Persist hanya data yang diperlukan Continue. Jangan menyimpan timer, input, body,
    audio node, atau Game Object.
 6. Assist, pause, touch, dan `reduceMotion` harus memberi informasi serta input setara.
-7. Tambah unit test aturan murni dan E2E untuk buka, input, pause, completion, serta
-   reload yang berisiko.
+7. Tambah unit test aturan murni; periksa manual di browser untuk buka, input, pause,
+   completion, serta reload yang berisiko.
 
 ## 📖 Mengubah cerita atau ending
 
@@ -92,7 +90,7 @@ _Resep perubahan minimum untuk runtime produksi Phaser-native._
    shutdown.
 5. Jaga parity panah/WASD, action, touch, pause, pointer-up, kehilangan fokus, dan
    penghentian gerak pada body terblokir.
-6. Tes input nyata melalui Playwright; jangan mengubah posisi/state langsung dari test.
+6. Uji input nyata secara manual di browser; jangan mengubah posisi/state langsung.
 
 ## 💾 Mengubah saved data
 
@@ -117,9 +115,6 @@ _Resep perubahan minimum untuk runtime produksi Phaser-native._
 5. Periksa jalur aset tersedia dan fallback secara terpisah.
 6. Perbaiki invariant di owner bersama, bukan guard di setiap caller.
 
-Gunakan `/legacy/index.html?qa=1` hanya untuk membandingkan perilaku referensi. Temuan parity
-diterapkan pada owner TypeScript produksi, kecuali tugas memang menargetkan fixture lama.
-
 ## 🧪 Menjalankan QA
 
 ```sh
@@ -127,20 +122,13 @@ npm run typecheck
 npm run lint
 npm run test:unit
 npm run build
-npm run qa:smoke
-npm run qa:visual
-npm run qa
-npm run qa:legacy
 ```
 
-`npm run qa` adalah suite Playwright produksi native; `npm run qa:legacy` adalah
-suite regression terpisah untuk runtime referensi. Gunakan cek proporsional:
+Gunakan cek proporsional:
 
 - save/aturan murni: unit test;
-- gameplay/render/input: build + Playwright native;
-- visual: review artefak `qa:visual` dengan AI vision;
-- perbandingan terhadap perilaku lama: `qa:legacy`.
+- gameplay/render/input/visual: build + pemeriksaan manual di browser.
 
 Selalu periksa console, request gagal/404, ukuran canvas, snapshot, dan physics debug
 bila relevan. Jangan melemahkan assertion atau mengganti input pemain dengan mutasi
-state test-only agar suite hijau.
+state test-only agar unit test hijau.

@@ -11,16 +11,13 @@ TypeScript/ESM membuat `Phaser.Game` dan mendaftarkan seluruh scene dari
 `game/config.ts`.
 
 Seluruh perjalanan 1944/1968/1999, dialog dan rute, mini-game, loop, enam ending,
-true ending, serta bonus 2088 berjalan di scene TypeScript. `legacy/index.html` dan
-classic-script `.js` tetap tersedia sebagai referensi/parity regression, tetapi tidak
-diimpor oleh runtime native dan tidak disalin ke `dist/`.
+true ending, serta bonus 2088 berjalan di scene TypeScript.
 
 Sumber kebenaran produksi:
 
 - Runtime dan scene: `main.ts` serta file `.ts` di `game/`.
 - Narasi aktif: `game/narrative/storyScript.ts`, dicocokkan dengan `docs/design/FIRST_IDEA.md`
   dan `docs/design/DIALOG.md`.
-- Referensi historis: seluruh runtime classic-script di `legacy/`.
 
 ## 🎬 Scene Phaser-native
 
@@ -75,13 +72,10 @@ State satu siklus memakai `RunState`; scene gameplay tetap owner mutasinya.
 | Loop/pecahan/akhir | `GlitchScene`, `PuzzleAwardScene`, `EndCardScene`, dan `TitleScene` |
 | Bonus 2088 | `Bonus2088Scene.ts` dan `game/minigames/bonusRules.ts` |
 
-## 🧱 Referensi classic-script
+## 🧱 Catatan runtime lama
 
-Runtime lama dipertahankan untuk membandingkan aturan/presentasi melalui
-`npm run qa:legacy`. Ia bukan fallback produksi, bukan target Continue, dan tidak
-boleh menerima fitur baru kecuali tugas secara eksplisit menargetkan parity regression.
-Jika referensi dan TypeScript berbeda, source TypeScript menentukan perilaku produk;
-gunakan GDD/dialog untuk menilai ketidaksesuaian naratif.
+Runtime classic-script lama bukan bagian repo ini. Source TypeScript menentukan
+perilaku produk; gunakan GDD/dialog untuk menilai ketidaksesuaian naratif.
 
 Rincian runtime ada di `../docs/ARCHITECTURE.md`; resep perubahan ada di
 `../docs/AGENT_WORKFLOWS.md`.

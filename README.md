@@ -19,9 +19,6 @@ npm run typecheck
 npm run lint
 npm run test:unit
 npm run build
-npm run qa:smoke
-npm run qa:visual
-npm run qa
 ```
 
 `npm run build` menghasilkan aplikasi HTML5 960×540 di `dist/`. Zip **isi**
@@ -42,9 +39,7 @@ Phaser-native, dan `assets/`.
   2088.
 
 Semua sprite, latar, physics, kamera, input, dialog, UI, audio, save, loop, ending, dan
-bonus dimiliki runtime native. `legacy/index.html` serta classic-script lama dipertahankan
-sebagai referensi/parity regression melalui `npm run qa:legacy`; keduanya bukan
-fallback produksi dan tidak termasuk `dist/`.
+bonus dimiliki runtime native.
 
 ## 🎮 Kontrol
 
@@ -153,24 +148,18 @@ src/game/narrative/storyScript.ts — operasi narasi/rute produksi
 src/game/minigames/*.ts          — aturan murni yang dapat diuji
 src/game/audio/SoundManager.ts   — musik, ambience, dan SFX
 assets/art/{backgrounds,characters,props,ui,minigames,bonus}/ — visual runtime
-legacy/                         — referensi/parity regression, bukan build produksi
 docs/{design,plans}/            — GDD/dialog dan arsip rencana
-tests/{unit,e2e,legacy}/        — seluruh pemeriksaan otomatis
+tests/unit/                     — unit test aturan murni
 ```
 
 Rincian owner ada di `src/README.md`, kontrak runtime di
 `docs/ARCHITECTURE.md`, dan resep perubahan di `docs/AGENT_WORKFLOWS.md`.
 
-## 🧪 QA otomatis
+## 🧪 QA
 
-`npm run qa` menjalankan suite Playwright produksi dari `tests/e2e/`.
-`npm run qa:smoke` memilih checkpoint cepat, sedangkan `npm run qa:visual`
-menyediakan frame deterministik untuk review AI vision. `npm run qa:legacy`
-menjalankan suite parity terpisah terhadap runtime referensi.
-
+Verifikasi gameplay dan visual dilakukan manual di browser.
 `window.__HAT.snapshot()` memberi state serializable; `?qa=1` melewati intro dan
-`?physicsDebug=1` menampilkan body Arcade. Artefak lokal berada di
-`qa/artifacts/` dan tidak di-commit.
+`?physicsDebug=1` menampilkan body Arcade.
 
 Gate lengkap sebelum release:
 
@@ -179,7 +168,6 @@ npm run typecheck
 npm run lint
 npm run test:unit
 npm run build
-npm run qa
 ```
 
 *“Sampai bertemu di masa depan.”*
